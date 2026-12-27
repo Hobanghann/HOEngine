@@ -205,7 +205,7 @@ void TextureImportWorkflow::drawParseSettingPopup()
 
     if (ImGui::BeginPopupModal("Texture Parse Setting##TextureParseSettingPopup",
                                nullptr,
-                               ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse))
+                               ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoCollapse))
     {
         constexpr float labelColumnWidth = 140.0f;
 

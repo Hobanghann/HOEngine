@@ -177,14 +177,14 @@ void ShaderImportWorkflow::drawParseSettingPopup()
 
     if (mbOpenParseSettingPopup)
     {
-        ImGui::SetNextWindowSize(ImVec2(600.0f, 0.0f), ImGuiCond_Appearing);
         ImGui::OpenPopup("Shader Parse Setting##ShaderParseSettingPopup");
         mbOpenParseSettingPopup = false;
     }
 
     if (ImGui::BeginPopupModal("Shader Parse Setting##ShaderParseSettingPopup",
                                nullptr,
-                               ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoCollapse))
+                               ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoCollapse |
+                                   ImGuiWindowFlags_AlwaysAutoResize))
     {
         constexpr float labelColumnWidth = 140.0f;
 

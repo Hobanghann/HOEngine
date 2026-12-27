@@ -186,7 +186,8 @@ void ModelImportWorkflow::drawParseSettingPopup()
 
     if (ImGui::BeginPopupModal("Model Parse Setting##ModelParseSettingPopup",
                                nullptr,
-                               ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoCollapse))
+                               ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoCollapse |
+                                   ImGuiWindowFlags_AlwaysAutoResize))
     {
         constexpr float labelColumnWidth = 120.0f;
         // =============================================================================================================

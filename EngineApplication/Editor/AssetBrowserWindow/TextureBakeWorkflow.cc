@@ -137,14 +137,14 @@ void TextureBakeWorkflow::drawBakeSettingPopup()
 
     if (mbOpenBakeSettingPopup)
     {
-        ImGui::SetNextWindowSize(ImVec2(600.0f, 0.0f), ImGuiCond_Appearing);
         ImGui::OpenPopup("Texture Bake Setting##TextureBakeSettingPopup");
         mbOpenBakeSettingPopup = false;
     }
 
     if (ImGui::BeginPopupModal("Texture Bake Setting##TextureBakeSettingPopup",
                                nullptr,
-                               ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoCollapse))
+                               ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoCollapse |
+                                   ImGuiWindowFlags_AlwaysAutoResize))
     {
         constexpr float labelColumnWidth = 120.0f;
         // =============================================================================================================

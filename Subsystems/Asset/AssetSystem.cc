@@ -612,6 +612,7 @@ void AssetSystem::DeleteAsset(ObjectHandle<RIAsset> hAsset)
         return;
     }
 
+    mNameToAssetMap.erase(hAsset->hName);
     mPendingAssetDeleteQueue.Push(hAsset);
 }
 
@@ -839,7 +840,6 @@ void AssetSystem::deletePendingAssets()
     while (!mPendingAssetDeleteQueue.IsEmpty())
     {
         const ObjectHandle<RIAsset> hAsset = mPendingAssetDeleteQueue.Front();
-        mNameToAssetMap.erase(hAsset->hName);
         mhAssetPool->DeleteObject(hAsset);
         mPendingAssetDeleteQueue.Pop();
     }

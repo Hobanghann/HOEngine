@@ -882,8 +882,14 @@ void SceneRenderer::bakePointLightShadowMap(ObjectHandle<RPointLightComponent> h
              "::TextureCubeMap::",
              *hPointLightComp->GetOwner()->GetName(),
              "StaticShadowMap");
-    const ObjectHandle<RTextureAsset> hStaticShadowMap =
-        AssetSystem::GetInstance().CreateAsset<RTextureAsset>(StringHandle(buf));
+
+    StringHandle hStaticShadowMapName = StringHandle(buf);
+    ObjectHandle<RTextureAsset> hStaticShadowMap =
+        AssetSystem::GetInstance().GetAssetByName<RTextureAsset>(hStaticShadowMapName);
+    if (hStaticShadowMap.IsNULL())
+    {
+        hStaticShadowMap = AssetSystem::GetInstance().CreateAsset<RTextureAsset>(StringHandle(buf));
+    }
     hStaticShadowMap->TransferState = eAssetTransferState::PendingDownload;
     hPointLightComp->SetStaticShadowMap(hStaticShadowMap);
 
